@@ -127,3 +127,109 @@ body {
   font-size: 0.8rem;
   margin-left: 4px;
 }
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.tab {
+  padding: 8px 24px;
+  background: #141a2e;
+  color: #c8cede;
+  border: 1px solid #3a4260;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #c8a04f, #e5c07b);
+  color: #1a1f35;
+  border-color: #e5c07b;
+  font-weight: bold;
+}
+
+.gacha-stats {
+  display: flex;
+  justify-content: space-between;
+  color: #c8cede;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.gacha-stats b {
+  color: #e5c07b;
+}
+
+.pull-button {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #c8a04f, #e5c07b);
+  color: #1a1f35;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  margin-bottom: 28px;
+  box-shadow: 0 0 20px rgba(229, 192, 123, 0.35);
+  transition: transform 0.1s;
+}
+
+.pull-button:hover {
+  transform: translateY(-2px);
+}
+
+.pull-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.result-card {
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  border: 2px solid;
+  opacity: 0;
+  animation: reveal 0.4s ease forwards;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: rotateY(90deg) scale(0.8); }
+  to { opacity: 1; transform: rotateY(0) scale(1); }
+}
+
+.result-card.other {
+  background: #1c2338;
+  border-color: #4a5578;
+  color: #9aa4c0;
+}
+
+.result-card.star5 {
+  background: linear-gradient(135deg, #7a5a1a, #c8a04f);
+  border-color: #e5c07b;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(229, 192, 123, 0.5);
+}
+
+.result-card.pickup {
+  background: linear-gradient(135deg, #c8324f, #c8a04f, #3a6fc8);
+  border-color: #fff;
+  color: #fff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.5);
+}
