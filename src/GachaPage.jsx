@@ -3,9 +3,13 @@ import { useState } from 'react';
 const API_BASE = 'http://localhost/api';
 
 const RARITY = {
-  pickup: { label: '★5 PU', className: 'pickup' },
-  star5: { label: '★5', className: 'star5' },
-  other: { label: '★4↓', className: 'other' },
+  pickup:   { stars: 5, type: 'servant', pickup: true },
+  servant5: { stars: 5, type: 'servant' },
+  ce5:      { stars: 5, type: 'ce' },
+  servant4: { stars: 4, type: 'servant' },
+  ce4:      { stars: 4, type: 'ce' },
+  servant3: { stars: 3, type: 'servant' },
+  ce3:      { stars: 3, type: 'ce' },
 };
 
 function GachaPage() {
@@ -43,15 +47,29 @@ function GachaPage() {
 
       {results.length > 0 && (
         <div className="results-grid">
-          {results.map((r, index) => (
-            <div
-              key={`${totalPulls}-${index}`}
-              className={`result-card ${RARITY[r].className}`}
-              style={{ animationDelay: `${index * 0.08}s` }}
-            >
-              {RARITY[r].label}
-            </div>
-          ))}
+          {results.map((r, index) => {
+            const info = RARITY[r];
+            return (
+              <div
+                key={`${totalPulls}-${index}`}
+                className={`card rarity-${info.stars}`}
+                style={{ animationDelay: `${index * 0.08}s` }}
+              >
+                {info.pickup && <span className="pu-badge">PICKUP</span>}
+                <div className="card-art">
+                  <span className="card-class">
+                    {info.type === 'servant' ? 'S' : 'CE'}
+                  </span>
+                </div>
+                <div className="card-footer">
+                  <div className="card-stars">{'★'.repeat(info.stars)}</div>
+                  <div className="card-type">
+                    {info.type === 'servant' ? 'サーヴァント' : '概念礼装'}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

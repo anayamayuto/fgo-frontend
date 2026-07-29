@@ -193,43 +193,92 @@ body {
 .results-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
+  gap: 10px;
 }
 
-.result-card {
-  aspect-ratio: 3 / 4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 0.85rem;
-  border: 2px solid;
+.card {
+  position: relative;
+  aspect-ratio: 512 / 720;
+  border-radius: 6px;
+  padding: 3px;
   opacity: 0;
-  animation: reveal 0.4s ease forwards;
+  animation: reveal 0.45s ease forwards;
+  overflow: hidden;
 }
 
 @keyframes reveal {
-  from { opacity: 0; transform: rotateY(90deg) scale(0.8); }
+  from { opacity: 0; transform: rotateY(90deg) scale(0.85); }
   to { opacity: 1; transform: rotateY(0) scale(1); }
 }
 
-.result-card.other {
-  background: #1c2338;
-  border-color: #4a5578;
-  color: #9aa4c0;
+.card.rarity-3 { background: linear-gradient(160deg, #e3e7ec, #7d8590); }
+.card.rarity-4 { background: linear-gradient(160deg, #ffe9a8, #c8912a); }
+.card.rarity-5 {
+  background: linear-gradient(120deg, #f6d97e, #e0466b 35%, #7a4bd0 65%, #2ba7c8);
 }
 
-.result-card.star5 {
-  background: linear-gradient(135deg, #7a5a1a, #c8a04f);
-  border-color: #e5c07b;
-  color: #fff;
-  box-shadow: 0 0 12px rgba(229, 192, 123, 0.5);
+.card-art {
+  height: 74%;
+  border-radius: 4px 4px 0 0;
+  background: radial-gradient(circle at 50% 35%, #2a3350, #0e1424);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.result-card.pickup {
-  background: linear-gradient(135deg, #c8324f, #c8a04f, #3a6fc8);
-  border-color: #fff;
+.card-class {
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.card-footer {
+  height: calc(26% - 3px);
+  background: #12182a;
+  border-radius: 0 0 4px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-stars {
+  color: #ffd257;
+  font-size: 0.6rem;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.card-type {
+  color: #aab2c5;
+  font-size: 0.55rem;
+  margin-top: 2px;
+}
+
+.pu-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 2;
+  background: linear-gradient(135deg, #e0466b, #c8324f);
   color: #fff;
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.5);
+  font-size: 0.5rem;
+  font-weight: bold;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+.card.rarity-5::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: shine 2.5s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
 }
