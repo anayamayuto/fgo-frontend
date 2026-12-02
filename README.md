@@ -5,10 +5,8 @@ React で作り、Laravel で作った API とつないでいます。
 
 - API（バックエンド）のリポジトリ：https://github.com/anayamayuto/fgo-calc-api
 
-<!-- スクリーンショットを追加したら、下の2行の先頭と末尾の記号を消してください
 ![周回効率ランキング](docs/ranking.png)
 ![ガチャ](docs/gacha.png)
--->
 
 ## できること
 
