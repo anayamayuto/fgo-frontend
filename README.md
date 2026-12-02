@@ -1,16 +1,34 @@
-# React + Vite
+# FGO サポートツール（画面）
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+スマホゲーム「Fate/Grand Order」の素材集めとガチャを助ける Web アプリの **フロントエンド** です。
+React で作り、Laravel で作った API とつないでいます。
 
-Currently, two official plugins are available:
+- API（バックエンド）のリポジトリ：https://github.com/anayamayuto/fgo-calc-api
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<!-- スクリーンショットを追加したら、下の2行の先頭と末尾の記号を消してください
+![周回効率ランキング](docs/ranking.png)
+![ガチャ](docs/gacha.png)
+-->
 
-## React Compiler
+## できること
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **周回効率**タブ：素材を選ぶと、その素材を1個集めるのに必要な AP が少ない順にクエストが並びます
+- **ガチャ**タブ：10連ガチャを引けます。レア度ごとにカードの見た目が変わり、合計で何連引いたかも表示します（330連ごとに天井）
 
-## Expanding the Oxlint configuration
+## 使用技術
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React 19
+- Vite
+
+## 動かし方
+
+先に [fgo-calc-api](https://github.com/anayamayuto/fgo-calc-api) を起動しておいてください（`http://localhost/api` に接続します）。
+
+```bash
+git clone https://github.com/anayamayuto/fgo-frontend.git
+cd fgo-frontend
+npm install
+npm run dev
+```
+
+表示された URL（通常は http://localhost:5173 ）をブラウザで開きます。
